@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sachin Kulkarni — Portfolio in progress",
-  description: "Sachin Kulkarni's new portfolio is currently in progress. Check back soon.",
+  title: "Sachi Kulkarni — Portfolio in progress",
+  description: "Sachi Kulkarni's new portfolio is currently in progress. Check back soon.",
   robots: {
     index: false,
     follow: false,
