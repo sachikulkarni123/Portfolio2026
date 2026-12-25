@@ -1,6 +1,6 @@
-# Sachin Kulkarni — Portfolio
+# Sachi Kulkarni — Portfolio
 
-A single-page portfolio outline for Sachin Kulkarni, built with Next.js, React, and the Vinext runtime.
+A single-page portfolio outline for Sachi Kulkarni, built with Next.js, React, and the Vinext runtime.
 
 ## Run locally
 
