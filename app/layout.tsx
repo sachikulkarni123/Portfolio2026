@@ -13,8 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sachin Kulkarni — Designer & Builder",
-  description: "Sachin Kulkarni is a multidisciplinary designer who turns complex problems into clear, thoughtful experiences.",
+  title: "Sachin Kulkarni — Portfolio in progress",
+  description: "Sachin Kulkarni's new portfolio is currently in progress. Check back soon.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
