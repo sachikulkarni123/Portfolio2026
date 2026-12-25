@@ -2,14 +2,14 @@ export default function Home() {
   return (
     <main className="coming-soon-page">
       <nav className="coming-nav" aria-label="Site navigation">
-        <a className="coming-wordmark" href="/" aria-label="Sachin Kulkarni home">
+        <a className="coming-wordmark" href="/" aria-label="Sachi Kulkarni home">
           SK<span>.</span>
         </a>
         <span className="status-pill"><i aria-hidden="true" /> In progress</span>
       </nav>
 
       <section className="coming-hero">
-        <p className="coming-kicker">Sachin Kulkarni · Portfolio 2026</p>
+        <p className="coming-kicker">Sachi Kulkarni · Portfolio 2026</p>
         <h1>
           Something thoughtful is <em>taking shape.</em>
         </h1>
@@ -23,7 +23,7 @@ export default function Home() {
       </section>
 
       <footer className="coming-footer">
-        <span>© 2026 Sachin Kulkarni</span>
+        <span>© 2026 Sachi Kulkarni</span>
         <span className="coming-mark" aria-hidden="true">✳</span>
         <span>More soon</span>
       </footer>
