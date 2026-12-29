@@ -19,7 +19,7 @@ export default function Home() {
     const hero = document.querySelector<HTMLElement>(".editorial-hero");
     const work = document.querySelector<HTMLElement>("#work");
     const cursor = document.querySelector<HTMLElement>(".cursor-dot");
-    if (!hero || !work || !cursor) return;
+    if (!hero || !work) return;
 
     const updateProgress = () => {
       const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
@@ -31,6 +31,7 @@ export default function Home() {
     updateProgress();
     window.addEventListener("scroll", updateProgress, { passive: true });
     const moveCursor = (event: MouseEvent) => {
+      if (!cursor) return;
       cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
       cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
       const target = event.target;
@@ -54,10 +55,32 @@ export default function Home() {
       }, 650);
     };
     window.addEventListener("wheel", snapBetweenHeroAndWork, { passive: false });
+    let touchStartY = 0;
+    const rememberTouchStart = (event: TouchEvent) => {
+      touchStartY = event.changedTouches[0]?.clientY ?? 0;
+    };
+    const snapTouchBetweenHeroAndWork = (event: TouchEvent) => {
+      const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
+      const deltaY = touchStartY - touchEndY;
+      if (Math.abs(deltaY) < 32 || isSnappingToWork) return;
+      const atHero = window.scrollY <= 72;
+      const atWorkStart = window.scrollY >= work.offsetTop - 240 && window.scrollY <= work.offsetTop + 240;
+      if ((deltaY > 0 && atHero) || (deltaY < 0 && atWorkStart)) {
+        isSnappingToWork = true;
+        window.scrollTo({ top: deltaY > 0 ? work.offsetTop : 0, behavior: "smooth" });
+        snapTimer = setTimeout(() => {
+          isSnappingToWork = false;
+        }, 700);
+      }
+    };
+    window.addEventListener("touchstart", rememberTouchStart, { passive: true });
+    window.addEventListener("touchend", snapTouchBetweenHeroAndWork, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("mousemove", moveCursor);
       window.removeEventListener("wheel", snapBetweenHeroAndWork);
+      window.removeEventListener("touchstart", rememberTouchStart);
+      window.removeEventListener("touchend", snapTouchBetweenHeroAndWork);
       clearTimeout(snapTimer);
     };
   }, []);
