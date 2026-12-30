@@ -121,6 +121,8 @@ export default function Home() {
       <header className={`site-header${isWorkView ? " is-work" : ""}`}>
         <a href="#top" className="site-mark">SK<span>.</span></a>
         <nav className="site-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="/about">About</a>
           <a href={linkedinUrl} target="_blank" rel="noreferrer">Contact<span className="external-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 22 22 2M12 2h10v10" /></svg></span></a>
         </nav>
       </header>
@@ -129,7 +131,7 @@ export default function Home() {
 
       <section className="editorial-hero" aria-labelledby="hero-title">
         <div className="hero-center">
-          <h1 id="hero-title">hi i&apos;m Sachi<br />currently <span className="typing-word">{typingWord}</span> @ Gusto</h1>
+          <h1 id="hero-title">hi i&apos;m Sachi<br />currently <span className="typing-word">{typingWord}</span><br className="mobile-break" /> @ Gusto</h1>
           <p className="hero-description">passionate about turning ambiguity and complexity into simple<br className="desktop-break" /> product experiences</p>
           <a href="#work" className="hero-arrow" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v17M5 13l7 7 7-7" /></svg></a>
         </div>
