@@ -70,7 +70,7 @@ html:has(.about-page), body:has(.about-page) { scroll-snap-type: none; scroll-be
 .about-simple-heading h1 { margin: 0 0 34px; font-size: clamp(56px, 5.2vw, 78px); line-height: .92; letter-spacing: -.075em; font-weight: 500; }
 .about-o { position: relative; display: inline-block; vertical-align: baseline; }
 .about-o-letter { display: inline; }
-.about-o > svg { position: absolute; top: calc(50% + .135em); left: calc(50% + .0375em); width: .24em; height: .24em; fill: #171717; transform: translate(-50%, -50%); }
+.about-o > svg { position: absolute; top: calc(50% + .15em); left: 50%; width: .24em; height: .24em; fill: #171717; transform: translate(-50%, -50%); }
 .about-simple-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; max-width: 1280px; justify-content: start; align-items: start; }
 .about-simple-copy { max-width: 730px; }
 .about-simple-copy p { margin: 0 0 27px; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.12; letter-spacing: -.035em; }
